@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demon Slayer | Breath of Shadows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Sans+JP:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-mark">滅</div>
+  <div class="preloader-bar"><span id="preloaderFill"></span></div>
+  <p class="preloader-text">Sharpening the blade…</p>
+</div>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<canvas id="lightningCanvas"></canvas>
+<div class="flash-overlay" id="flashOverlay"></div>
+<div class="ember-layer" id="emberLayer"></div>
+<div class="grain"></div>
+
+<nav class="navbar">
+  <div class="nav-mark">鬼滅</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#characters">Slayers</a></li>
+    <li><a href="#breathing">Breathing Styles</a></li>
+    <li><a href="#encounters">Encounters</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <div class="hero-bg" style="background-image:url('images/group_hd.jpg');"></div>
+  <div class="hero-shadow-vignette"></div>
+  <div class="hero-fog"></div>
+  <div class="hero-content">
+    <p class="eyebrow">鬼滅の刃 — Kimetsu no Yaiba</p>
+    <h1 class="hero-title">
+      <span class="line">Breath of</span>
+      <span class="line glow-text">Shadows</span>
+    </h1>
+    <p class="hero-sub">Total Concentration. Constant Vigilance. Move your cursor — the storm follows you.</p>
+    <a href="#characters" class="cta-btn">
+      <span>Enter the Night</span>
+      <i class="cta-slash"></i>
+    </a>
+  </div>
+  <div class="scroll-cue"><span></span></div>
+</section>
+
+<!-- CHARACTERS (rendered by the backend via /api/characters) -->
+<section id="characters" class="characters">
+  <h2 class="section-title"><span class="kanji-bg">弐</span>Demon Slayer Corps</h2>
+  <p class="section-sub">Each warrior carries their own flame, their own thunder, their own silence.</p>
+
+  <div class="card-grid" id="cardGrid">
+    <!-- cards injected here by script.js after fetching /api/characters -->
+  </div>
+</section>
+
+<!-- BREATHING STYLES / ANIMATED FEATURE -->
+<section id="breathing" class="breathing">
+  <div class="breathing-inner">
+    <div class="breathing-text">
+      <h2 class="section-title light"><span class="kanji-bg">参</span>Total Concentration</h2>
+      <p>Breathing techniques amplify the body beyond its natural limit — oxygen becomes power, focus becomes a blade. Hover a style to ignite the seal.</p>
+      <ul class="style-list" id="styleList">
+        <!-- injected by script.js from /api/techniques -->
+      </ul>
+      <p class="quote-line" id="quoteLine">"…"</p>
+    </div>
+    <div class="seal-wrap">
+      <div class="seal" id="breathSeal">
+        <svg viewBox="0 0 200 200" class="seal-svg">
+          <circle cx="100" cy="100" r="92" class="seal-ring ring-1"/>
+          <circle cx="100" cy="100" r="74" class="seal-ring ring-2"/>
+          <circle cx="100" cy="100" r="56" class="seal-ring ring-3"/>
+          <text x="100" y="112" text-anchor="middle" class="seal-kanji">滅</text>
+        </svg>
+        <div class="seal-particles" id="sealParticles"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENCOUNTERS / DEMONS -->
+<section id="encounters" class="encounters">
+  <h2 class="section-title"><span class="kanji-bg">肆</span>Shadow Encounters</h2>
+  <p class="section-sub">Not all who walk the night are friend. Hover to see what stares back.</p>
+  <div class="demon-grid" id="demonGrid">
+    <!-- injected by script.js from /api/demons -->
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery">
+  <h2 class="section-title"><span class="kanji-bg">伍</span>Shadow Gallery</h2>
+  <p class="section-sub">Hover any frame — lightning finds you wherever you stand.</p>
+  <div class="gallery-strip">
+    <div class="gallery-item"><img src="images/char1_hd.jpg" alt="Demon slayer artwork one" loading="lazy"></div>
+    <div class="gallery-item"><img src="images/char2_hd.jpg" alt="Demon slayer artwork two" loading="lazy"></div>
+    <div class="gallery-item"><img src="images/char3_hd.jpg" alt="Demon slayer artwork three" loading="lazy"></div>
+    <div class="gallery-item"><img src="images/group_hd.jpg" alt="Demon slayer artwork group" loading="lazy"></div>
+  </div>
+</section>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <span>↑</span>
+</button>
+
+<footer class="site-footer">
+  <p>Crafted in shadow & ember — a fan tribute project.</p>
+  <p class="stats-line" id="statsLine">Server starting…</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
