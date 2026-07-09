@@ -9,7 +9,7 @@ npm install
 npm start
 ```
 
-Then open demon-slayer-two.vercel.app
+Then open http://localhost:3000/
 
 ## What's inside
 
